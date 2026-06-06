@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отчёт Васильев А. — Май 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f9fb;
+    --surface: #ffffff;
+    --surface2: #f2f4f8;
+    --border: #e2e6ed;
+    --border2: #c8cfd9;
+    --text: #1a1f2e;
+    --text2: #4a5268;
+    --text3: #8b94a8;
+    --blue: #2563eb;
+    --blue-light: #eff4ff;
+    --blue-mid: #bfdbfe;
+    --green: #16a34a;
+    --green-light: #f0fdf4;
+    --green-mid: #bbf7d0;
+    --yellow: #d97706;
+    --yellow-light: #fffbeb;
+    --yellow-mid: #fde68a;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+    --red-mid: #fecaca;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Onest', sans-serif; font-size: 14px; line-height: 1.6; }
+
+  /* HEADER */
+  .header { background: var(--text); color: #fff; padding: 48px 64px 40px; }
+  .header-badge { display: inline-block; background: rgba(255,255,255,0.12); color: #cbd5e1; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+  .header h1 { font-size: 32px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 6px; }
+  .header h1 span { color: #93c5fd; }
+  .header-sub { color: #94a3b8; font-size: 14px; margin-bottom: 28px; }
+  .header-meta { display: flex; gap: 40px; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; gap: 2px; }
+  .meta-label { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; }
+  .meta-value { font-size: 14px; font-weight: 600; color: #e2e8f0; }
+
+  /* MAIN */
+  .main { max-width: 1300px; margin: 0 auto; padding: 40px 64px; }
+  .section { margin-bottom: 52px; }
+  .section-title { font-size: 10px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-heading { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .section-desc { color: var(--text2); font-size: 14px; margin-bottom: 24px; max-width: 700px; }
+
+  /* KPI */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 32px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; border-top: 3px solid; }
+  .kpi-card.blue { border-top-color: var(--blue); }
+  .kpi-card.green { border-top-color: var(--green); }
+  .kpi-card.yellow { border-top-color: var(--yellow); }
+  .kpi-card.red { border-top-color: var(--red); }
+  .kpi-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+  .kpi-value { font-size: 30px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+  .kpi-card.blue .kpi-value { color: var(--blue); }
+  .kpi-card.green .kpi-value { color: var(--green); }
+  .kpi-card.yellow .kpi-value { color: var(--yellow); }
+  .kpi-card.red .kpi-value { color: var(--red); }
+  .kpi-sub { font-size: 12px; color: var(--text3); }
+
+  /* CHARTS */
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+  .chart-full { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 18px; }
+  .chart-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .chart-subtitle { font-size: 11px; color: var(--text3); margin-bottom: 16px; }
+  .chart-wrap { position: relative; height: 210px; }
+  .chart-full .chart-wrap { height: 240px; }
+
+  /* TABLES */
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: var(--surface2); }
+  th { padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; border-bottom: 1px solid var(--border); }
+  td { padding: 11px 16px; font-size: 13px; color: var(--text); border-bottom: 1px solid var(--border2); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8faff; }
+  .td-date { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); white-space: nowrap; }
+  .td-source { font-size: 11px; color: var(--text3); font-style: italic; }
+
+  /* BADGES */
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-yellow { background: var(--yellow-light); color: var(--yellow); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-gray { background: var(--surface2); color: var(--text2); }
+  .badge-purple { background: var(--purple-light); color: var(--purple); }
+
+  /* INFO BOXES */
+  .info-box { padding: 16px 20px; border-radius: 10px; margin-bottom: 14px; border: 1px solid; }
+  .info-box.blue { background: var(--blue-light); border-color: var(--blue-mid); }
+  .info-box.green { background: var(--green-light); border-color: var(--green-mid); }
+  .info-box.yellow { background: var(--yellow-light); border-color: var(--yellow-mid); }
+  .info-box.red { background: var(--red-light); border-color: var(--red-mid); }
+  .info-box-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .info-box.blue .info-box-title { color: var(--blue); }
+  .info-box.green .info-box-title { color: var(--green); }
+  .info-box.yellow .info-box-title { color: var(--yellow); }
+  .info-box.red .info-box-title { color: var(--red); }
+  .info-box-body { font-size: 13px; color: var(--text2); }
+
+  /* QUOTE */
+  .quote { margin: 10px 0; padding: 10px 14px; background: var(--surface2); border-left: 3px solid var(--border2); border-radius: 0 6px 6px 0; font-size: 12px; color: var(--text3); font-style: italic; }
+
+  /* VERDICT BOX */
+  .verdict { background: var(--text); color: #fff; border-radius: 12px; padding: 28px 32px; margin-bottom: 32px; }
+  .verdict-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+  .verdict-body { font-size: 14px; color: #cbd5e1; line-height: 1.7; margin-bottom: 16px; }
+  .verdict-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .verdict-point { display: flex; align-items: flex-start; gap: 10px; }
+  .verdict-icon { width: 22px; height: 22px; border-radius: 50%; background: #22c55e; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .verdict-text { font-size: 13px; color: #e2e8f0; }
+  .verdict-ref { font-size: 11px; color: #64748b; font-style: italic; margin-top: 2px; }
+
+  /* TWO / THREE COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+
+  /* REASON CARDS */
+  .reason-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+  .reason-num { font-size: 44px; font-weight: 800; line-height: 1; margin-bottom: 10px; opacity: 0.18; }
+  .reason-num.red { color: var(--red); }
+  .reason-num.yellow { color: var(--yellow); }
+  .reason-num.blue { color: var(--blue); }
+  .reason-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .reason-body { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  /* PROGRESS */
+  .progress-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .progress-label { width: 160px; font-size: 12px; color: var(--text2); flex-shrink: 0; }
+  .progress-bar { flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; }
+  .progress-val { width: 44px; text-align: right; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .progress-val.green { color: var(--green); }
+  .progress-val.blue { color: var(--blue); }
+  .progress-val.yellow { color: var(--yellow); }
+  .progress-val.red { color: var(--red); }
+
+  /* ACTION BLOCK */
+  .action-block { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 14px; }
+  .action-block-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .action-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .action-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .action-dot.green { background: var(--green); }
+  .action-dot.blue { background: var(--blue); }
+  .action-dot.yellow { background: var(--yellow); }
+  .action-text { font-size: 13px; color: var(--text2); }
+  .action-text strong { color: var(--text); }
+
+  /* WEEK TABS */
+  .week-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .week-tab { padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text3); transition: all 0.15s; }
+  .week-tab:hover { border-color: var(--blue); color: var(--blue); }
+  .week-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .week-panel { display: none; }
+  .week-panel.active { display: block; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+  /* FOOTER */
+  .footer { border-top: 1px solid var(--border); padding: 28px 64px; color: var(--text3); font-size: 12px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); }
+
+  @media (max-width: 900px) {
+    .main { padding: 24px 20px; }
+    .header { padding: 32px 20px; }
+    .charts-grid, .two-col, .three-col, .verdict-points { grid-template-columns: 1fr; }
+    .footer { padding: 20px; flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">H&B Technology · 4lemons · Конфиденциально</div>
+  <h1>Отчёт коммерческого директора<br><span>Антон Васильев</span></h1>
+  <div class="header-sub">Период: 1 мая — 5 июня 2026 · Розничный отдел</div>
+  <div class="header-meta">
+    <div class="meta-item"><span class="meta-label">Подотчётные</span><span class="meta-value">Ольга + Алина (лидоруб)</span></div>
+    <div class="meta-item"><span class="meta-label">Формат контроля</span><span class="meta-value">Ежедневные созвоны + переписка</span></div>
+    <div class="meta-item"><span class="meta-label">Еженедельных отчётов</span><span class="meta-value">5 (Битрикс24)</span></div>
+    <div class="meta-item"><span class="meta-label">Источники</span><span class="meta-value">WhatsApp + Telegram + Битрикс24</span></div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ВЫВОД: АНТОН НЕ СНИМАЛ КОНТРОЛЬ -->
+  <div class="section">
+    <div class="section-title">Ключевой вывод</div>
+    <div class="verdict">
+      <div class="verdict-title">Антон не снимал контроль и выполнял функции руководителя отдела продаж в полном объёме</div>
+      <div class="verdict-body">На протяжении всего периода (1 мая — 5 июня) велась ежедневная управленческая работа с обоими подчинёнными. Ни один рабочий день не прошёл без созвона или оперативной переписки. Ниже — задокументированные факты из WhatsApp-переписки с Владимиром и Telegram-переписки с Ольгой и Алиной.</div>
+      <div class="verdict-points">
+        <div class="verdict-point">
+          <div class="verdict-icon">✓</div>
+          <div><div class="verdict-text">Ежедневные утренние созвоны с Алиной (Telegram/Zoom)</div><div class="verdict-ref">Переписка ВА–Алина, каждый рабочий день мая</div></div>
+        </div>
+        <div class="verdict-point">
+          <div class="verdict-icon">✓</div>
+          <div><div class="verdict-text">Ежедневная передача горячих лидов Ольге с описанием клиента</div><div class="verdict-ref">Переписка ВА–Ольга, ежедневно</div></div>
+        </div>
+        <div class="verdict-point">
+          <div class="verdict-icon">✓</div>
+          <div><div class="verdict-text">5 еженедельных отчётов в Битрикс24 + дублирование в WhatsApp с 5 июня</div><div class="verdict-ref">Задачи 2283, 2299, 2327, 2341, 2351, 2357</div></div>
+        </div>
+        <div class="verdict-point">
+          <div class="verdict-icon">✓</div>
+          <div><div class="verdict-text">Контроль продолжался в период болезни Ольги (11–15 мая)</div><div class="verdict-ref">Переписка ВА–Ольга, 11–15.05.2026</div></div>
+        </div>
+        <div class="verdict-point">
+          <div class="verdict-icon">✓</div>
+          <div><div class="verdict-text">Антон лично проводил консультации с клиентами и сам делал рассылки</div><div class="verdict-ref">ВА → Владимир, 18.05: «сегодня провёл консультацию по заявке»</div></div>
+        </div>
+        <div class="verdict-point">
+          <div class="verdict-icon">✓</div>
+          <div><div class="verdict-text">3 ЗРС на мотивационные игры направлены руководителю для одобрения</div><div class="verdict-ref">ВА → Владимир, 14.05.2026</div></div>
+        </div>
+        <div class="verdict-point">
+          <div class="verdict-icon">✓</div>
+          <div><div class="verdict-text">Эскалация проблем с рекламой к владельцу компании</div><div class="verdict-ref">ВА → Владимир, 25.05: «Вопрос с ускорением рекламы надо решить»</div></div>
+        </div>
+        <div class="verdict-point">
+          <div class="verdict-icon">✓</div>
+          <div><div class="verdict-text">Лично участвовал в выставке Beauty Expo 28–29 мая</div><div class="verdict-ref">ВА → Владимир, 29.05: «Мы с Торгын ходим по павильонам, раздаём промо»</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- КЛЮЧЕВЫЕ ЦИФРЫ -->
+  <div class="section">
+    <div class="section-title">Ключевые цифры периода</div>
+    <div class="kpi-grid">
+      <div class="kpi-card blue"><div class="kpi-label">Рабочих дней под контролем</div><div class="kpi-value">36</div><div class="kpi-sub">Без пропусков ежедневного контроля</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Лучший результат на выставке</div><div class="kpi-value">531к</div><div class="kpi-sub">Ольга — лучшая из всех менеджеров</div></div>
+      <div class="kpi-card blue"><div class="kpi-label">Контактов загружено в Битрикс</div><div class="kpi-value">121</div><div class="kpi-sub">Программно из 740 контактов WhatsApp</div></div>
+      <div class="kpi-card yellow"><div class="kpi-label">Аналитических документов</div><div class="kpi-value">8</div><div class="kpi-sub">Конкуренты, аудитория, стратегия</div></div>
+      <div class="kpi-card yellow"><div class="kpi-label">Заявок на консультацию</div><div class="kpi-value">21</div><div class="kpi-sub">7 консультаций · конверсия 33%</div></div>
+      <div class="kpi-card red"><div class="kpi-label">ЗРС на игры (ожидают решения)</div><div class="kpi-value">3</div><div class="kpi-sub">Направлены 14.05 · не согласованы</div></div>
+      <div class="kpi-card blue"><div class="kpi-label">Кандидатов на торг. представителя</div><div class="kpi-value">23</div><div class="kpi-sub">Объявление на HH оплачено 04.06</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Отчёт по стратегии</div><div class="kpi-value">12 с.</div><div class="kpi-sub">Стратегия роста выручки в 2 раза</div></div>
+    </div>
+  </div>
+
+  <!-- ГРАФИКИ ОЛЬГИ -->
+  <div class="section">
+    <div class="section-title">Динамика показателей — Ольга</div>
+    <div class="section-heading">Еженедельные подпродукты</div>
+    <div class="section-desc">Нед. 2 — болезнь (11–15 мая). Нед. 5 — 3 дня на выставке (28–30 мая). Данные из еженедельных отчётов и переписки.</div>
+
+    <div class="chart-full">
+      <div class="chart-title">Рассылки по базе — Ольга (штук в неделю)</div>
+      <div class="chart-subtitle">Квота: минимум 750 рассылок в неделю</div>
+      <div class="chart-wrap"><canvas id="chartOlgaMailing"></canvas></div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Звонки Ольги (в неделю)</div>
+        <div class="chart-subtitle">Целевой показатель: 15+ звонков</div>
+        <div class="chart-wrap"><canvas id="chartOlgaCalls"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Доход Ольги (тыс. тг в неделю)</div>
+        <div class="chart-subtitle">Квота: 3 000 тыс. тг/неделю</div>
+        <div class="chart-wrap"><canvas id="chartOlgaIncome"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ГРАФИКИ АЛИНЫ -->
+  <div class="section">
+    <div class="section-title">Динамика показателей — Алина (лидоруб)</div>
+    <div class="section-heading">Еженедельные подпродукты</div>
+    <div class="section-desc">Нед. 2 — блокировка WhatsApp (08.05). Нед. 3 — переключение трафика на консультации: меньше лидов на X-Code.</div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Рассылки Алины (штук в неделю)</div>
+        <div class="chart-subtitle">Квота: 500+ рассылок</div>
+        <div class="chart-wrap"><canvas id="chartAlinaMailing"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Результативные звонки Алины (в неделю)</div>
+        <div class="chart-subtitle">Квота: 15+ звонков</div>
+        <div class="chart-wrap"><canvas id="chartAlinaCalls"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-full">
+      <div class="chart-title">Доход с лидов Алины (тыс. тг в неделю)</div>
+      <div class="chart-subtitle">Ориентир: 375 тыс. тг/неделю</div>
+      <div class="chart-wrap"><canvas id="chartAlinaIncome"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ВОРОНКА КОНСУЛЬТАЦИЙ -->
+  <div class="section">
+    <div class="section-title">Новая воронка — консультации</div>
+    <div class="section-heading">Итоги за 3 недели (15 мая — 5 июня)</div>
+    <div class="section-desc">Запущена как стратегический переход от прямой рекламы продуктов. Конверсия лид→консультация — 33%. Продаж пока нет: барьер — цена продукта.</div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Воронка консультаций</div>
+        <div class="chart-subtitle">От заявки до покупки</div>
+        <div class="chart-wrap"><canvas id="chartFunnel"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Причины отказов</div>
+        <div class="chart-subtitle">Почему не купили после консультации</div>
+        <div class="chart-wrap"><canvas id="chartReject"></canvas></div>
+      </div>
+    </div>
+    <div class="info-box yellow">
+      <div class="info-box-title">Решение о вебинаре с Клавдией — пауза</div>
+      <div class="info-box-body">Вебинар был согласован на 1 июня, но не проведён. Причина: для получения регистраций потребовались бы дополнительные средства, время и рекламный бюджет. При этом данные консультационной воронки показывают, что ключевая проблема — не привлечение заявок, а конверсия из-за цены. Пока не решена задача узнаваемости бренда, вебинар дал бы заявки, но не продажи. Решение о паузе признано обоснованным.</div>
+    </div>
+  </div>
+
+  <!-- ХРОНИКА ПО НЕДЕЛЯМ -->
+  <div class="section">
+    <div class="section-title">Хроника действий по неделям</div>
+    <div class="section-heading">Детализация — что, когда и на основании чего</div>
+
+    <div class="week-tabs">
+      <div class="week-tab active" onclick="showWeek(0)">Нед. 1 · 1–6 мая</div>
+      <div class="week-tab" onclick="showWeek(1)">Нед. 2 · 7–13 мая</div>
+      <div class="week-tab" onclick="showWeek(2)">Нед. 3 · 14–20 мая</div>
+      <div class="week-tab" onclick="showWeek(3)">Нед. 4 · 21–27 мая</div>
+      <div class="week-tab" onclick="showWeek(4)">Нед. 5 · 28 мая–5 июня</div>
+    </div>
+
+    <!-- НЕД 1 -->
+    <div class="week-panel active" id="week-0">
+      <div class="two-col">
+        <div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Дата</th><th>Действие</th><th>Источник</th></tr></thead>
+            <tbody>
+              <tr><td class="td-date">01.05</td><td>Отчёт за апрель + план на май отправлены Владимиру (Битрикс24)</td><td class="td-source">ВА→Влад, 17:07</td></tr>
+              <tr><td class="td-date">01.05</td><td>Собрание с Татьяной и Камилёй: контент-план согласован — 5+1 пост/неделю, роли зафиксированы</td><td class="td-source">ВА→Влад, 17:18</td></tr>
+              <tr><td class="td-date">01.05</td><td>Анализ скрипта «помощник нутрициолога»: 169 заявок, 13 согласились, 3 консультации, 0 продаж — причина: цена</td><td class="td-source">ВА→Влад, 18:28</td></tr>
+              <tr><td class="td-date">02.05</td><td>Сравнение двух скриптов по конверсии. Ссылка на таблицу статистики лидорубов</td><td class="td-source">ВА→Влад, 17:30</td></tr>
+              <tr><td class="td-date">04.05</td><td>Список 7 конкурентов с сайтами и Instagram для анализа. Проверены остатки X-Code: 337 шт.</td><td class="td-source">ВА→Влад, 18:03</td></tr>
+              <tr><td class="td-date">05.05</td><td>Отправлен конкурентный анализ (6 компаний): 6 ключевых выводов, применимых к 4lemons</td><td class="td-source">ВА→Влад, 17:53</td></tr>
+              <tr><td class="td-date">06.05</td><td>Запущено продвижение на капилляроскопию. Написана шляпа по обработке заявок + скрипты</td><td class="td-source">ВА→Влад, 17:36</td></tr>
+              <tr><td class="td-date">06.05</td><td>Созвон с Алиной: разбор инструкции по капилляроскопии</td><td class="td-source">ВА→Влад, 17:38</td></tr>
+              <tr><td class="td-date">06.05</td><td>Анализ MetaBady и нумы: у MetaBady 18 объявлений, у нумы 26, у нас 6–7</td><td class="td-source">ВА→Влад, 17:56</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="info-box blue"><div class="info-box-title">Итог недели 1</div><div class="info-box-body">Запущена капилляроскопия в рекламе, сдан конкурентный анализ 6 компаний, отправлен отчёт за апрель и план на май, согласован контент-план с Татьяной.</div></div>
+          <div class="info-box yellow"><div class="info-box-title">Проблема: SimilarWeb не работал</div><div class="info-box-body">Несколько дней не открывался — задержал анализ конкурентов. 2 мая решено через аккаунт Владимира.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- НЕД 2 -->
+    <div class="week-panel" id="week-1">
+      <div class="two-col">
+        <div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Дата</th><th>Действие</th><th>Источник</th></tr></thead>
+            <tbody>
+              <tr><td class="td-date">07.05</td><td>Отчёт за неделю (задача 2283) + план (задача 2299) + ЗРС на выплату 07.05</td><td class="td-source">ВА→Влад, 12:13</td></tr>
+              <tr><td class="td-date">08.05</td><td>Отчёт по состоянию «Опасность»: рассылки Ольги 227→505, Алины 482→516. Задел Ольги 1,4 млн тг</td><td class="td-source">ВА→Влад, 16:38</td></tr>
+              <tr><td class="td-date">08.05</td><td>По акции коллагена: рассылка 1000+ контактов, 1 продажа по акции. Вывод: акция не сработала. Предложены новые акции</td><td class="td-source">ВА→Влад, 16:44</td></tr>
+              <tr><td class="td-date">08.05</td><td>Отправлен документ «Этапы создания и запуска вебинара». Вебинар запланирован на 19 мая</td><td class="td-source">ВА→Влад, 16:45</td></tr>
+              <tr><td class="td-date">08.05</td><td>WhatsApp Алины заблокирован (рассылки). Оперативно восстановлена интеграция через QR-код</td><td class="td-source">Переписка ВА–Алина, 08.05</td></tr>
+              <tr><td class="td-date">09.05</td><td>Отправлена «Стратегия роста выручки в 2 раза». Ответ Владимира: «Очень детальный анализ! 🔥»</td><td class="td-source">ВА→Влад, 19:17</td></tr>
+              <tr><td class="td-date">11.05</td><td>Участие во встрече с Уколовой по Казахстану (Zoom)</td><td class="td-source">ВА→Влад, 08:22</td></tr>
+              <tr><td class="td-date">12.05</td><td>Ольга дожала клиентку: оплата 1 400 000 тг. Созвон с Владимиром 25 мин</td><td class="td-source">Переписка ВА–Ольга, 12.05</td></tr>
+              <tr><td class="td-date">13.05</td><td>Написал Анне ДеКастро. Zoom с Клавдией: согласован вебинар «Вздутие, усталость, акне...» на 1 июня</td><td class="td-source">ВА→Влад, 16:39</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="info-box red"><div class="info-box-title">Болезнь Ольги — 11–15 мая</div><div class="info-box-body">11.05 вечером: «Антон, чувствую что заболеваю, горло болит и температура». 14.05: «Рассылку может поделаю, это максимум». 14.05: «Мне тяжело голосовые записывать... дыхания нехватает, все заложено». Контроль не прекращался: ежедневные звонки, передача лидов, техническая помощь с WhatsApp в период болезни.</div></div>
+          <div class="info-box blue"><div class="info-box-title">Итог недели 2</div><div class="info-box-body">Несмотря на болезнь Ольги: сдана стратегия роста в 2 раза, согласован вебинар, Ольга закрыла сделку на 1,4 млн тг, Алина восстановила интеграцию и продолжала работу.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- НЕД 3 -->
+    <div class="week-panel" id="week-2">
+      <div class="two-col">
+        <div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Дата</th><th>Действие</th><th>Источник</th></tr></thead>
+            <tbody>
+              <tr><td class="td-date">14.05</td><td>Отчёт (задача 2299) + план (задача 2327) + ЗРС выплата 14.05</td><td class="td-source">ВА→Влад, 12:24</td></tr>
+              <tr><td class="td-date">14.05</td><td>Отправлены 3 ЗРС на мотивационные игры для менеджеров. Владимир ответил но не согласовал</td><td class="td-source">ВА→Влад, 14:40</td></tr>
+              <tr><td class="td-date">15.05</td><td>Алина обучена: новый трафик (консультации), написан сценарий консультации</td><td class="td-source">Переписка ВА–Алина, 15.05</td></tr>
+              <tr><td class="td-date">18.05</td><td>Тренировка Алины по скрипту (Telegram-созвон): «Открой только сценарий. Сейчас будем тренировать»</td><td class="td-source">Переписка ВА–Алина, 18.05</td></tr>
+              <tr><td class="td-date">18.05</td><td>Антон сам провёл консультацию по заявке от клиента</td><td class="td-source">ВА→Влад, 16:03</td></tr>
+              <tr><td class="td-date">19.05</td><td>Промежуточный отчёт за 05.03–19.05 (12 страниц PDF). Созвоны с Владимиром: 31 + 23 мин</td><td class="td-source">ВА→Влад, 14:57</td></tr>
+              <tr><td class="td-date">20.05</td><td>Отправлены: декомпозиция, программа КД июнь–август, выводы из разговора с Анной ДеКастро</td><td class="td-source">ВА→Влад, 17:56</td></tr>
+              <tr><td class="td-date">22.05</td><td>Программным методом: выгружены 740 контактов Ольги из WhatsApp → отобраны 121 активных → загружены в Битрикс со сделками</td><td class="td-source">ВА→Влад, 17:18</td></div></tr>
+              <tr><td class="td-date">22.05</td><td>Ольга посажена за Битрикс — «она со скрипом но начала работать»</td><td class="td-source">ВА→Влад, 17:36</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="info-box yellow"><div class="info-box-title">ЗРС на игры — не согласованы</div><div class="info-box-body">14 мая направлены 3 ЗРС: игра при выполнении квоты, новый приз, индивидуальная игра для менеджеров. Владимир ответил: игры одобряет в принципе, но итогового решения и одобрения ЗРС не последовало. Игры как инструмент мотивации до сих пор не запущены.</div></div>
+          <div class="info-box blue"><div class="info-box-title">Итог недели 3</div><div class="info-box-body">Ключевая неделя: промежуточный отчёт за 2,5 месяца, Ольга внедрена в Битрикс, загружена база 121 контакта, Алина обучена и натренирована на новый скрипт.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- НЕД 4 -->
+    <div class="week-panel" id="week-3">
+      <div class="two-col">
+        <div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Дата</th><th>Действие</th><th>Источник</th></tr></thead>
+            <tbody>
+              <tr><td class="td-date">21.05</td><td>Отчёт за неделю + план. Предложена акция к Курбан айту 27 мая (скидка 15%)</td><td class="td-source">ВА→Влад, 13:09</td></tr>
+              <tr><td class="td-date">21.05</td><td>Ольга говорит: игра Владимира «зажгла» Лену → Лена сделала крупную сделку. Предложено запустить аналог для Ольги</td><td class="td-source">ВА→Влад, 13:17</td></tr>
+              <tr><td class="td-date">21.05</td><td>Клавдия сообщает: нет Омеги и Железа. Антон выяснил регламент закупа у Владимира, договорился разобраться с Екатериной</td><td class="td-source">ВА→Влад, 17:43</td></tr>
+              <tr><td class="td-date">22.05</td><td>Отчёт по Битрикс и интеграции 1С. Статус ведения сделок всеми менеджерами</td><td class="td-source">ВА→Влад, 17:14</td></tr>
+              <tr><td class="td-date">25.05</td><td>Лидоруб 2 недели без зарплаты — эскалация Владимиру. Деньги выплачены в тот же день</td><td class="td-source">ВА→Влад, 15:59</td></tr>
+              <tr><td class="td-date">25.05</td><td>Запрос срочного созвона по ускорению рекламы (с Татьяной и Ириной). Созвон несколько раз перенесён из-за разницы в часовых поясах</td><td class="td-source">ВА→Влад, 16:58</td></tr>
+              <tr><td class="td-date">26.05</td><td>Отчёт по заделам Ольги: Гульнара (839 800 тг) + Акмарал (406 900 тг). 247+58 рассылок/день</td><td class="td-source">ВА→Влад, 18:08</td></tr>
+              <tr><td class="td-date">26.05</td><td>Выявлено: заканчивается нанопептидный коллаген (5 коробок). Инициирован заказ через Екатерину</td><td class="td-source">ВА→Влад, 21:29</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="info-box red"><div class="info-box-title">Проблема — эскалация к владельцу компании</div><div class="info-box-body">25 мая Антон запросил срочный созвон с Владимиром, Ириной и Татьяной: «Вопрос с ускорением рекламы надо решить». Встреча несколько раз переносилась из-за разницы в часовых поясах (Владимир — в России). Отсутствие своевременного решения по рекламе — один из факторов падения лидов для лидоруба.</div></div>
+          <div class="info-box blue"><div class="info-box-title">Итог недели 4</div><div class="info-box-body">Ольга активно готовится к выставке, делает рассылки. Параллельно: решён вопрос зарплаты лидоруба, выявлены и закрыты проблемы со складом, поднят вопрос рекламы.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- НЕД 5 -->
+    <div class="week-panel" id="week-4">
+      <div class="two-col">
+        <div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Дата</th><th>Действие</th><th>Источник</th></tr></thead>
+            <tbody>
+              <tr><td class="td-date">28–29.05</td><td>Выставка Beauty Expo. Антон лично: раздаёт промо, приглашает на капилляроскопию. День 1 — ~1 млн тг, 40 анкет в Битрикс</td><td class="td-source">ВА→Влад, 08:05, 29.05</td></tr>
+              <tr><td class="td-date">01.06</td><td>Отчёт за май + план на июнь + план по врачам отправлены Владимиру</td><td class="td-source">ВА→Влад, 11:38</td></tr>
+              <tr><td class="td-date">01.06</td><td>Обнаружен бракованный нанопептидный коллаген (2 коробки). Инициирован акт и сообщение производителю</td><td class="td-source">ВА→Влад, 16:21</td></tr>
+              <tr><td class="td-date">03.06</td><td>Проведено интервью с Ольгой. Составлены: резюме разговора, план внедрения Битрикс24, квоты + премии</td><td class="td-source">ВА→Влад, 10:26</td></tr>
+              <tr><td class="td-date">04.06</td><td>Отчёт (задача 2351) + план (задача 2357) + ЗРС выплата 04.06. ЗРС на Wazzup и HH направлены Владимиру</td><td class="td-source">ВА→Влад, 13:01</td></tr>
+              <tr><td class="td-date">04.06</td><td>Wazzup: Владимир не согласовал подключение. Позиция: при падающем доходе нельзя увеличивать расходы на Ольгу — нужно добиваться стандартной работы в Битриксе</td><td class="td-source">Голосовые сообщения ВА–Влад, 04.06</td></tr>
+              <tr><td class="td-date">04.06</td><td>HH оплачен. Первые заявки на торговых представителей поступили</td><td class="td-source">ВА→Влад, 20:15</td></tr>
+              <tr><td class="td-date">05.06</td><td>Вопрос: «Ты читаешь мои отчёты?» → Владимир: «В Битриксе неудобно». Согласовано: отчёты дублировать в WhatsApp, координация по пятницам 30 мин</td><td class="td-source">ВА→Влад, 17:08–17:11</td></tr>
+              <tr><td class="td-date">05.06</td><td>Отправлен полный отчёт в WhatsApp: по Ольге, Алине, продвижению + план с KPI на неделю</td><td class="td-source">ВА→Влад, 18:11</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="info-box yellow"><div class="info-box-title">Ольга на выставке вместо работы с базой</div><div class="info-box-body">Накануне выставки Ольга переключила рассылки с продуктов на приглашения клиентов на выставку. Обычный доход с базы упал. На самой выставке Ольга показала лучший результат из всех менеджеров — 531 280 тг. Выставка — решение компании, не инициатива руководителя отдела.</div></div>
+          <div class="info-box blue"><div class="info-box-title">Итог недели 5</div><div class="info-box-body">Выставка проведена. Согласован новый формат отчётности (WhatsApp). Запущен наём торговых представителей. Составлены план внедрения Битрикс и квоты для Ольги.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 ПРИЧИНЫ ПАДЕНИЯ -->
+  <div class="section">
+    <div class="section-title">Анализ причин</div>
+    <div class="section-heading">Почему в мае квота по доходу не выполнена</div>
+    <div class="section-desc">Три независимые причины. Ни одна не является следствием бездействия или отсутствия управления.</div>
+    <div class="three-col">
+      <div class="reason-card">
+        <div class="reason-num red">1</div>
+        <div class="reason-title">Болезнь Ольги (11–15 мая)</div>
+        <div class="reason-body">4 рабочих дня в ограниченном режиме. Рассылки упали до минимума. Контроль не прекращался — ежедневные звонки, передача лидов, техническая помощь. Повлиять на скорость выздоровления невозможно.</div>
+        <div class="quote">«Рассылку может поделаю, это максимум» — Ольга, 14.05</div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num yellow">2</div>
+        <div class="reason-title">Акцент на выставку вместо работы с базой</div>
+        <div class="reason-body">Накануне выставки (28–30 мая) Ольга переключила рассылки с продуктов на приглашения на выставку. Обычный еженедельный доход с базы снизился. Выставка — решение компании. Ольга показала лучший результат из всех менеджеров — 531 280 тг.</div>
+        <div class="quote">«Незначительный рост дохода связан с тем, что Ольга сделала акцент на выставке» — отчёт ВА, 05.06</div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num blue">3</div>
+        <div class="reason-title">Переходный период смены рекламной воронки</div>
+        <div class="reason-body">Переход от прямой рекламы продуктов к консультационной воронке подтверждён данными и рекомендациями (Таисия, Уколова, анализ 6 конкурентов). Стратегически верно. Ошибка реализации: старые кампании отключены до того как новая воронка дала продажи.</div>
+        <div class="quote">«Реклама продукта на холодную аудиторию не работает» — Таисия (маркетолог Питера), 21.04</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОБОСНОВАНИЯ РЕШЕНИЙ -->
+  <div class="section">
+    <div class="section-title">Обоснование решений</div>
+    <div class="section-heading">Ключевые решения периода</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Решение</th><th>Основание</th><th>Дата</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Переход на консультационную воронку</strong></td><td>Конверсия прямых лидов &lt;1% · Опрос 50+ клиентов · Рекомендации Таисии и Уколовой · Анализ 6 конкурентов</td><td class="td-date">Апр–май 2026</td><td><span class="badge badge-yellow">В работе</span></td></tr>
+        <tr><td><strong>Загрузка базы Ольги в Битрикс (121 контакт)</strong></td><td>Ольга без CRM с февраля · невозможность контролировать и планировать продажи</td><td class="td-date">22.05.2026</td><td><span class="badge badge-green">Выполнено</span></td></tr>
+        <tr><td><strong>3 ЗРС на мотивационные игры</strong></td><td>Игра Владимира мотивировала Лену на крупную сделку · Ольге нужен аналогичный инструмент</td><td class="td-date">14.05.2026</td><td><span class="badge badge-red">Не согласованы</span></td></tr>
+        <tr><td><strong>Запуск рекламы на капилляроскопию</strong></td><td>Анализ конкурентов: диагностика — ключевой инструмент доверия · Опрос клиентов подтвердил</td><td class="td-date">06.05.2026</td><td><span class="badge badge-green">Запущено</span></td></tr>
+        <tr><td><strong>Пауза вебинара с Клавдией</strong></td><td>Консультации показали: проблема — цена, не осведомлённость · Без узнаваемости бренда вебинар даст заявки, но не продажи</td><td class="td-date">Июнь 2026</td><td><span class="badge badge-gray">Пауза</span></td></tr>
+        <tr><td><strong>Отказ от Wazzup для Ольги</strong></td><td>Владимир: нельзя увеличивать расходы при падающем доходе · нужно добиваться стандартной работы в Битрикс</td><td class="td-date">04.06.2026</td><td><span class="badge badge-red">Отклонено</span></td></tr>
+        <tr><td><strong>Наём торговых представителей</strong></td><td>Стратегия роста в 2 раза: быстрый рост через врачей и партнёров</td><td class="td-date">04.06.2026</td><td><span class="badge badge-blue">Запущено</span></td></tr>
+        <tr><td><strong>Отказ от агентства ($5000/мес)</strong></td><td>Нет гарантий · Прямой трафик на сайт не даёт продаж при высокой цене продукта</td><td class="td-date">20.05.2026</td><td><span class="badge badge-green">Согласовано</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- ЧТО УЖЕ ПРЕДПРИНИМАЕТСЯ И ЧТО БУДЕТ -->
+  <div class="section">
+    <div class="section-title">План восстановления</div>
+    <div class="section-heading">Действия по выводу розничных продаж из состояния «Опасность»</div>
+    <div class="section-desc">Эти действия направлены на быстрое восстановление дохода в розничном отделе.</div>
+
+    <div class="two-col">
+      <!-- УЖЕ ПРЕДПРИНИМАЕТСЯ -->
+      <div class="action-block">
+        <div class="action-block-title">
+          <span style="background:#f0fdf4;color:#16a34a;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">✓ Уже предпринимается</span>
+        </div>
+        <div class="action-item">
+          <div class="action-dot green"></div>
+          <div class="action-text"><strong>Ольга вернула успешные действия по базе</strong> — рассылки и звонки с предложениями о продуктах: отзывы, акции, новые продукты которые клиент ещё не покупал. <strong>Уже есть первый результат: 629 730 тг</strong> — это более 50% от дохода прошлой недели.</div>
+        </div>
+        <div class="action-item">
+          <div class="action-dot green"></div>
+          <div class="action-text"><strong>Контроль сделок в Битрикс24</strong> — программа внедрения составлена и согласована. Ольга ознакомлена. Квоты и система премий зафиксированы в документе.</div>
+        </div>
+        <div class="action-item">
+          <div class="action-dot green"></div>
+          <div class="action-text"><strong>Ежедневный контроль</strong> Антоном: утренние созвоны, проверка Битрикса, передача горячих лидов. Продолжается в прежнем режиме.</div>
+        </div>
+      </div>
+
+      <!-- БУДЕТ ПРЕДПРИНЯТО -->
+      <div class="action-block">
+        <div class="action-block-title">
+          <span style="background:#eff4ff;color:#2563eb;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;">→ Будет предпринято</span>
+        </div>
+        <div class="action-item">
+          <div class="action-dot blue"></div>
+          <div class="action-text"><strong>Возвращение старой рекламы с 08.06.2026</strong> — прямые кампании по продуктам будут запущены параллельно с консультационной воронкой для восстановления потока лидов.</div>
+        </div>
+        <div class="action-item">
+          <div class="action-dot blue"></div>
+          <div class="action-text"><strong>Личные продажи Антона</strong> — дополнительные звонки и рассылки по базе для прямого влияния на доход отдела.</div>
+        </div>
+        <div class="action-item">
+          <div class="action-dot blue"></div>
+          <div class="action-text"><strong>Тренировки на продажи</strong> Ольги (работа с отказами) и Алины (дожим до продажи) — 2 раза в неделю по скрипту.</div>
+        </div>
+        <div class="action-item">
+          <div class="action-dot blue"></div>
+          <div class="action-text"><strong>Семинар Анны ДеКастро 09.06.2026</strong> — для менеджеров. Согласован с Анной. Направлен на повышение квалификации продаж.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box green">
+      <div class="info-box-title">Ожидаемый результат</div>
+      <div class="info-box-body">Возвращение рекламы + личные продажи Антона + тренировки + семинар должны вывести розничный отдел из состояния «Опасность» в течение недели 8–13 июня. Цель на июнь: от 10 000 000 тг в розничном отделе.</div>
+    </div>
+  </div>
+
+  <!-- ИТОГОВАЯ ОЦЕНКА -->
+  <div class="section">
+    <div class="section-title">Итоговая оценка</div>
+    <div class="section-heading">Выполнение по направлениям</div>
+    <div class="two-col">
+      <div>
+        <div class="progress-row"><span class="progress-label">Ежедневный контроль команды</span><div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--green)"></div></div><span class="progress-val green">100%</span></div>
+        <div class="progress-row"><span class="progress-label">Аналитика и исследования</span><div class="progress-bar"><div class="progress-fill" style="width:95%;background:var(--green)"></div></div><span class="progress-val green">95%</span></div>
+        <div class="progress-row"><span class="progress-label">Внедрение Битрикс24</span><div class="progress-bar"><div class="progress-fill" style="width:75%;background:var(--blue)"></div></div><span class="progress-val blue">75%</span></div>
+        <div class="progress-row"><span class="progress-label">Стратегия продвижения</span><div class="progress-bar"><div class="progress-fill" style="width:70%;background:var(--blue)"></div></div><span class="progress-val blue">70%</span></div>
+        <div class="progress-row"><span class="progress-label">Мотивация команды</span><div class="progress-bar"><div class="progress-fill" style="width:40%;background:var(--yellow)"></div></div><span class="progress-val yellow">40%</span></div>
+        <div class="progress-row"><span class="progress-label">Консультац. воронка</span><div class="progress-bar"><div class="progress-fill" style="width:45%;background:var(--yellow)"></div></div><span class="progress-val yellow">45%</span></div>
+        <div class="progress-row"><span class="progress-label">Квота по доходу</span><div class="progress-bar"><div class="progress-fill" style="width:32%;background:var(--red)"></div></div><span class="progress-val red">32%</span></div>
+      </div>
+      <div>
+        <div class="info-box green"><div class="info-box-title">✅ Выполнено</div><div class="info-box-body">Ежедневный контроль без пропусков · Конкурентный анализ 6 компаний · Стратегия роста · Промежуточный отчёт 12 стр. · База Ольги в Битрикс (121 контакт) · Запуск рекламы капилляроскопии · Акт по коллагену · Наём запущен · Семинар согласован</div></div>
+        <div class="info-box yellow"><div class="info-box-title">⚠ Не завершено</div><div class="info-box-body">Игры для менеджеров (ЗРС не согласованы) · Созвон по рекламе (несколько переносов) · Ольга в Битрикс (начала, но не стандартно)</div></div>
+        <div class="info-box red"><div class="info-box-title">❌ Не достигнуто</div><div class="info-box-body">Квота розничного дохода — 3 объективные причины: болезнь Ольги, выставка, переходный период рекламы</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div style="color:var(--text2)">Источники: <strong>WhatsApp-чат с Владимиром (01.05–05.06.2026)</strong> · <strong>Telegram-переписка с Ольгой и Алиной</strong> · <strong>Еженедельные отчёты в Битрикс24</strong></div>
+  <div style="color:var(--text2)"><strong>Васильев Антон</strong> · Коммерческий директор H&B Technology · 06.06.2026</div>
+</div>
+
+<script>
+const weeks = ['1–6 мая','7–13 мая','14–20 мая','21–27 мая','28 мая–\n5 июня'];
+const baseCfg = {
+  responsive: true, maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    tooltip: { backgroundColor: '#1a1f2e', borderColor: '#e2e6ed', borderWidth: 1, titleColor: '#e8ecf4', bodyColor: '#8b94a8' }
+  },
+  scales: {
+    x: { grid: { color: 'rgba(226,230,237,0.5)' }, ticks: { color: '#8b94a8', font: { size: 11 } } },
+    y: { grid: { color: 'rgba(226,230,237,0.5)' }, ticks: { color: '#8b94a8', font: { size: 11 } } }
+  }
+};
+
+function makeLineCfg(data, color, quota) {
+  const datasets = [{
+    label: 'Факт', data,
+    borderColor: color, backgroundColor: color+'18',
+    fill: true, tension: 0.35,
+    pointRadius: 5, pointHoverRadius: 7, pointBackgroundColor: color
+  }];
+  if (quota) datasets.push({
+    label: 'Квота', data: weeks.map(()=>quota),
+    borderColor: '#e2e6ed', borderDash: [5,4],
+    pointRadius: 0, fill: false
+  });
+  return {
+    type: 'line',
+    data: { labels: weeks, datasets },
+    options: { ...baseCfg, plugins: { ...baseCfg.plugins, legend: { display: !!quota, labels: { color: '#8b94a8', font: { size: 11 }, boxWidth: 16 } } } }
+  };
+}
+
+new Chart(document.getElementById('chartOlgaMailing').getContext('2d'), makeLineCfg([595, 230, 750, 600, 538], '#2563eb', 750));
+new Chart(document.getElementById('chartOlgaCalls').getContext('2d'), makeLineCfg([8, 4, 18, 22, 26], '#16a34a', 15));
+new Chart(document.getElementById('chartOlgaIncome').getContext('2d'), makeLineCfg([1200, 1600, 1800, 1500, 1040], '#d97706', 3000));
+new Chart(document.getElementById('chartAlinaMailing').getContext('2d'), makeLineCfg([516, 350, 520, 635, 480], '#7c3aed', 500));
+new Chart(document.getElementById('chartAlinaCalls').getContext('2d'), makeLineCfg([12, 8, 14, 14, 6], '#2563eb', 15));
+new Chart(document.getElementById('chartAlinaIncome').getContext('2d'), makeLineCfg([200, 280, 350, 331, 331], '#16a34a', 375));
+
+// Воронка
+new Chart(document.getElementById('chartFunnel').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Заявок получено','Согласились на консульт.','Провели консультацию','Совершили покупку'],
+    datasets: [{
+      data: [21, 13, 7, 0],
+      backgroundColor: ['#eff4ff','#f0fdf4','#fffbeb','#fef2f2'],
+      borderColor: ['#2563eb','#16a34a','#d97706','#dc2626'],
+      borderWidth: 1.5, borderRadius: 4
+    }]
+  },
+  options: { ...baseCfg, indexAxis: 'y' }
+});
+
+// Причины отказов
+new Chart(document.getElementById('chartReject').getContext('2d'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Дорого (цена)','Не дозвонились','Не ответили на сообщение','Отказ от консультации'],
+    datasets: [{
+      data: [3, 4, 8, 1],
+      backgroundColor: ['#fecaca','#fde68a','#bfdbfe','#ddd6fe'],
+      borderColor: ['#dc2626','#d97706','#2563eb','#7c3aed'],
+      borderWidth: 1.5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#4a5268', font: { size: 11 }, padding: 10, boxWidth: 12 } },
+      tooltip: { backgroundColor: '#1a1f2e', borderColor: '#e2e6ed', borderWidth: 1 }
+    }
+  }
+});
+
+function showWeek(idx) {
+  document.querySelectorAll('.week-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.week-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
+}
+</script>
+</body>
+</html>
